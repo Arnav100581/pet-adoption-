@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pet Adoption Center</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: url("https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1350&q=80") no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    /* HEADER */
+    header {
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        text-align: center;
+        padding: 25px;
+    }
+
+    /* NAV */
+    nav {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 12px;
+        text-align: center;
+    }
+
+    nav a {
+        color: #ffd76b;
+        text-decoration: none;
+        margin: 20px;
+        font-size: 20px;
+    }
+    nav a:hover {
+        color: white;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+        width: 90%;
+        max-width: 950px;
+        margin: 25px auto;
+        background: rgba(255,255,255,0.92);
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 2px 2px 15px #00000088;
+    }
+
+    h2 {
+        color: #d46a00;
+    }
+
+    /* PET CARDS */
+    .pet-card {
+        background: #fff1da;
+        border-left: 6px solid #d46a00;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 15px 0;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .pet-card img {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    /* FORM STYLING */
+    input, textarea, select {
+        width: 95%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 2px solid #d46a00;
+        border-radius: 8px;
+        background: #fff7ec;
+    }
+
+    button {
+        background: #d46a00;
+        color: white;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: #824200;
+    }
+
+    .success-message {
+        background: #d4ffcf;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        border-left: 6px solid #0f8a00;
+        display: none;
+    }
+
+    /* SUCCESS STORIES */
+    .story-card {
+        background: #e7ffea;
+        border-left: 6px solid #30b500;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .story-card img {
+        width: 150px;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+</style>
+
+<script>
+    function showPage(page) {
+        document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+        document.getElementById(page).style.display = "block";
+    }
+
+    function submitForm() {
+        document.getElementById("status").style.display = "block";
+        document.getElementById("adoptForm").reset();
+    }
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>🐾 Pet Adoption Center</h1>
+    <p>Find your new best friend today!</p>
+</header>
+
+<nav>
+    <a href="#" onclick="showPage('pets')">Available Pets</a>
+    <a href="#" onclick="showPage('adopt')">Adoption Form</a>
+    <a href="#" onclick="showPage('stories')">Success Stories</a>
+</nav>
+
+<!-- PET PROFILES -->
+<div class="container page" id="pets">
+    <h2>Available Pets</h2>
+
+    <div class="pet-card">
+        <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=800&q=80">
+        <div>
+            <h3>Bruno</h3>
+            <p>Age: 2 years</p>
+            <p>Breed: Golden Retriever</p>
+        </div>
+    </div>
+
+    <div class="pet-card">
+        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=800&q=80">
+        <div>
+            <h3>Luna</h3>
+            <p>Age: 1 year</p>
+            <p>Breed: Persian Cat</p>
+        </div>
+    </div>
+
+    <div class="pet-card">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80">
+        <div>
+            <h3>Rocky</h3>
+            <p>Age: 3 years</p>
+            <p>Breed: German Shepherd</p>
+        </div>
+    </div>
+
+    <div class="pet-card">
+        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=800&q=80">
+        <div>
+            <h3>Snowy</h3>
+            <p>Age: 8 months</p>
+            <p>Breed: Rabbit</p>
+        </div>
+    </div>
+</div>
+
+<!-- ADOPTION FORM -->
+<div class="container page" id="adopt" style="display:none;">
+    <h2>Pet Adoption Form</h2>
+
+    <form id="adoptForm">
+
+        <input type="text" placeholder="Your Full Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Phone Number" required>
+
+        <select required>
+            <option value="">Select Pet to Adopt</option>
+            <option>Bruno (Dog)</option>
+            <option>Luna (Cat)</option>
+            <option>Rocky (Dog)</option>
+            <option>Snowy (Rabbit)</option>
+        </select>
+
+        <textarea placeholder="Why do you want to adopt this pet?" required></textarea>
+
+        <button type="button" onclick="submitForm()">Submit Adoption Request</button>
+
+    </form>
+
+    <div id="status" class="success-message">
+        ✔ Your adoption request has been submitted successfully!
+    </div>
+</div>
+
+<!-- SUCCESS STORIES -->
+<div class="container page" id="stories" style="display:none;">
+    <h2>Success Stories</h2>
+
+    <div class="story-card">
+        <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=800&q=80">
+        <div>
+            <h3>Max</h3>
+            <p>Adopted by Rahul – now enjoys playing fetch daily!</p>
+        </div>
+    </div>
+
+    <div class="story-card">
+        <img src="https://images.unsplash.com/photo-1612831660547-1b0c5b1f5c89?auto=format&fit=crop&w=800&q=80">
+        <div>
+            <h3>Misty</h3>
+            <p>Found a loving home with Sneha. Loves cuddles!</p>
+        </div>
+    </div>
+
+    <div class="story-card">
+        <img src="https://images.unsplash.com/photo-1525253086316-d0c936c814f8?auto=format&fit=crop&w=800&q=80">
+        <div>
+            <h3>Oreo</h3>
+            <p>Adopted by Anita – now has a big backyard to run in.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
